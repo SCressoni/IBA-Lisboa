@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scressoni.github.io/IBA-Lisboa/sitemap-index.xml
