@@ -1,18 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import gv from '../assets/gv.jpg';
+import foto from '../assets/abraco.jpg';
 import eco from '../assets/eco-gv.svg?url';
 ---
-<section class="sec gv" id="gv"><img class="eco" src={eco} loading="lazy" alt="">
+<section class="gv" id="gv"><img class="eco" src={eco} width="900" height="1101" loading="lazy" alt="">
 <div class="w">
-<div class="duo"><div><h2>A igreja também cabe numa sala</h2>
-<p class="luz" id="luz">GV é a sigla de Grupo de Vida: um grupo pequeno que se encontra todas as semanas em casa de alguém. Partilhamos a Palavra de Deus, oramos uns pelos outros e crescemos juntos na fé.</p>
-<p class="lead">É onde alguém dá pela sua falta quando não aparece.</p>
-<div class="bts"><button class="bt esc" id="abrecp" aria-expanded="false" aria-controls="cpbox">Encontrar o GV mais perto de mim</button></div></div>
-<figure id="figgv"><Image src={gv} widths={[400,640,900]} sizes="(min-width:900px) 36vw, 90vw" alt="Grupo de Vida é comunhão com a família em Cristo, lugar seguro, amor e cuidado, acolhimento" /></figure></div>
-<div class="abre" id="cpbox"><div><div class="cp">
-<form id="fcp" novalidate><label for="codpostal">Qual é o seu código postal?</label>
-<input class="campo" id="codpostal" name="codpostal" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="2735-309" aria-describedby="ecp"><button class="bt esc">Procurar GV</button><p class="erro" id="ecp" role="alert"></p></form>
+<div class="duo"><div class="gvt"><h2>A igreja também cabe numa sala</h2>
+<p class="lead">Um Grupo de Vida (GV) é um grupo pequeno que se encontra todas as semanas em casa de alguém. Partilhamos a Palavra de Deus, oramos uns pelos outros e crescemos juntos na fé.</p></div>
+<figure><Image src={foto} widths={[400,640,994]} sizes="(min-width:900px) 40vw, 92vw" alt="Mulher sorridente a abraçar outra pessoa à chegada à igreja" /></figure></div>
+<div class="cp" id="cpbox">
+<form class="busca" id="fcp" novalidate><label for="codpostal">Qual é o seu código postal?</label>
+<div class="linhacp"><input class="campo" id="codpostal" name="codigo-postal" inputmode="numeric" autocomplete="postal-code" enterkeyhint="search" maxlength="8" placeholder="Ex.: 2735-309…" aria-describedby="ecp"><button class="bt esc">Procurar GV</button></div><p class="erro" id="ecp" role="alert"></p></form>
 <div id="ach" class="ach" hidden><div id="achtxt" aria-live="polite"></div><div class="mapa" id="mapagv"></div></div>
-</div></div></div>
+</div>
 </div></section>

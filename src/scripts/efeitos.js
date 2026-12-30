@@ -1,7 +1,7 @@
 /* Efeitos visuais. Tudo o que depende do deslizar é calculado uma vez por imagem, só com transform e opacity.
    Quem pede "reduzir movimento" no telemóvel ou computador vê a página parada e completa. */
 {
-const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches, rato=matchMedia('(hover:hover)').matches;
+const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), suave=t=>1-(1-t)**3, troco=(s,a,b)=>suave(lim((s-a)/(b-a)));
 
 /* lava da capa: ruído dobrado sobre si, nas cores da igreja (WebGL). Sem WebGL fica o degradê do CSS. */
@@ -27,41 +27,16 @@ const lava=()=>{const c=$('lava'),gl=c.getContext('webgl',{antialias:false,alpha
  $('capa').addEventListener('pointermove',e=>{ax=e.clientX/innerWidth;ay=1-e.clientY/innerHeight})};
 try{lava()}catch{$('lava')?.remove()}
 
-/* profundidade da capa com o rato */
-if(!calmo&&rato)$('capa').addEventListener('pointermove',e=>{const s=$('capa').style;s.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));s.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
-
-/* palavras que acendem */
-if(!calmo)$('luz').innerHTML=$('luz').textContent.split(' ').map(p=>`<span>${p}</span>`).join(' ');
-const luz=[...$('luz').children],fases=[...$('fases').children];
-
-/* tudo o que segue o deslizar */
-let faixaX=0,ant=scrollY,pede=0;
-const quadro=()=>{pede=0;const H=innerHeight,y=scrollY,passa=e=>{const r=e.getBoundingClientRect();return lim((H-r.top)/(H+r.height))};
- if(y<H*1.3)$('capa').style.setProperty('--sy',lim(y/H).toFixed(3));
- faixaX=(faixaX-(y-ant)*.6);ant=y;const f=$('faixa').firstElementChild,l=f.scrollWidth/8||1;faixaX=((faixaX%l)-l)%l;f.style.setProperty('--f',faixaX.toFixed(1)+'px');
- const r=$('cena').getBoundingClientRect();if(r.top<H&&r.bottom>0){const s=lim(-r.top/(r.height-H)),e=lim(1-r.top/H);
-  const pe=(i,p,o)=>{const g=$('g'+i).style;g.setProperty('--p',p.toFixed(3));g.setProperty('--o',o.toFixed(3))},junta=troco(s,.58,.74);
-  pe(1,suave(e),1-.86*troco(s,.27,.36)+.86*junta);pe(2,troco(s,.27,.44),troco(s,.27,.34));pe(3,junta,lim(junta*3));
-  $('amp').style.setProperty('--ec',(.45+.35*s+.45*troco(s,.68,1)).toFixed(3));$('amp').style.setProperty('--eo',(.25+.75*junta).toFixed(3));
-  const k=s<.3?0:s<.62?1:2;fases.forEach((p,i)=>{p.classList.toggle('on',i===k);p.setAttribute('aria-hidden',i!==k)})}
- const q=$('luz').getBoundingClientRect(),n=lim((H*.88-q.top)/(H*.5))*luz.length;luz.forEach((w,i)=>w.style.setProperty('--o',i<n?1:.5));
- $('gv').style.setProperty('--gi',passa($('gv')).toFixed(3));$('contribuir').style.setProperty('--ci',(passa($('contribuir'))*2-1).toFixed(3))};
+/* tema: o "&" monta-se com o deslizar. É o momento forte da página; o resto fica quieto. */
+const fases=[...$('fases').children],cena=$('cena'),amp=$('amp');let pede=0;
+const quadro=()=>{pede=0;const H=innerHeight,r=cena.getBoundingClientRect();if(r.top>=H||r.bottom<=0)return;
+ const s=lim(-r.top/(r.height-H)),e=lim(1-r.top/H),pe=(i,p,o)=>{const g=$('g'+i).style;g.setProperty('--p',p.toFixed(3));g.setProperty('--o',o.toFixed(3))},junta=troco(s,.58,.74);
+ pe(1,suave(e),1-.86*troco(s,.27,.36)+.86*junta);pe(2,troco(s,.27,.44),troco(s,.27,.34));pe(3,junta,lim(junta*3));
+ amp.style.setProperty('--ec',(.45+.35*s+.45*troco(s,.68,1)).toFixed(3));amp.style.setProperty('--eo',(.25+.75*junta).toFixed(3));
+ const k=s<.3?0:s<.62?1:2;fases.forEach((p,i)=>{p.classList.toggle('on',i===k);p.setAttribute('aria-hidden',i!==k)})};
 const agenda=()=>{pede||=requestAnimationFrame(quadro)};
-if(!calmo){addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);quadro();
- /* a faixa também anda sozinha, devagar */
- let fv=false,ft=0;const fa=t=>{if(!fv)return;const d=Math.min(50,t-ft);ft=t;faixaX-=d*.035;const f=$('faixa').firstElementChild,l=f.scrollWidth/8||1;if(faixaX<-2*l)faixaX+=l;f.style.setProperty('--f',faixaX.toFixed(1)+'px');requestAnimationFrame(fa)};
- new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!fv){fv=true;ft=performance.now();requestAnimationFrame(fa)}else if(!v)fv=false}).observe($('faixa'))}
-
-/* carrossel: os cartazes rodam e recuam ao sair do centro */
-const tr=$('trilho'),cart=[...tr.children];let medC=[],rp=0;
-const medeC=()=>{const b=parseFloat(getComputedStyle(tr).paddingLeft);medC=cart.map(s=>[s.offsetLeft-tr.offsetLeft-b,s.offsetWidth]);roda()};
-const roda=()=>{rp=0;if(calmo)return;const x=tr.scrollLeft;cart.forEach((s,i)=>{const v=lim((medC[i][0]-x)/medC[i][1],-1,1);s.style.setProperty('--v',v.toFixed(3));s.style.setProperty('--a',Math.abs(v).toFixed(3))})};
-tr.addEventListener('scroll',()=>{rp||=requestAnimationFrame(roda)},{passive:true});new ResizeObserver(medeC).observe(tr);medeC();
+if(!calmo){addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);quadro()}
 
 /* redes: as famílias entram em cena uma a uma */
 const pais=$('pais');if(calmo)pais.classList.remove('espera');else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){pais.classList.remove('espera');o.disconnect()}},{threshold:.18}).observe(pais);
-
-/* imagem do GV inclina com o rato; botões enchem a partir do ponteiro */
-if(rato&&!calmo){const f=$('figgv');f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--ix',((e.clientX-r.left)/r.width*2-1).toFixed(2));f.style.setProperty('--iy',((e.clientY-r.top)/r.height*2-1).toFixed(2))});f.addEventListener('pointerleave',()=>{f.style.setProperty('--ix',0);f.style.setProperty('--iy',0)})}
-document.addEventListener('pointerover',e=>{const b=e.target.closest?.('.bt');if(!b||b.contains(e.relatedTarget))return;const r=b.getBoundingClientRect();b.style.setProperty('--bx',e.clientX-r.left+'px');b.style.setProperty('--by',e.clientY-r.top+'px')});
 }

@@ -4,12 +4,12 @@ import { PAISES } from '../data/conteudo.js';
 <dialog id="dlg" aria-labelledby="dt"><div class="dlg"><button class="fechar" id="fechar" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
 <div id="dform"><h2 id="dt"></h2><p id="dp"></p>
 <form id="fgv" novalidate>
-<label for="nome">Nome completo<input class="campo" id="nome" name="nome" autocomplete="name"></label>
-<label for="email">Email<input class="campo" id="email" name="email" type="email" autocomplete="email"></label>
-<div><label for="tel">Telefone</label><div class="tel"><select class="campo" id="ind" name="ind" aria-label="Indicativo do país">{PAISES.map(([n, c]) => <option value={n}>{n} +{c}</option>)}</select><input class="campo" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national"></div></div>
+<label for="nome">Nome completo<input class="campo" id="nome" name="nome" autocomplete="name" enterkeyhint="next" aria-describedby="e-nome"><span class="erro" id="e-nome"></span></label>
+<label for="email">Email<input class="campo" id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" enterkeyhint="next" aria-describedby="e-email"><span class="erro" id="e-email"></span></label>
+<div><label for="tel">Telefone</label><div class="tel"><select class="campo" id="ind" name="ind" aria-label="Indicativo do país">{PAISES.map(([n, c]) => <option value={n}>{n} +{c}</option>)}</select><input class="campo" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="done" aria-describedby="e-tel"></div><span class="erro" id="e-tel"></span></div>
 <label for="rede" id="lrede">Rede<select class="campo" id="rede" name="rede"><option value="">Ainda não sei</option><option>Rede Azul</option><option>Rede Laranja</option><option>Rede Vermelha</option><option>Rede Branca</option></select></label>
-<label class="ok" for="aceito"><input type="checkbox" id="aceito" name="aceito"><span>Autorizo a Igreja Batista Atitude Lisboa a guardar estes dados e a contactar-me sobre este pedido.</span></label>
-<p class="erro" id="egv" role="alert"></p>
+<label class="ok" for="aceito"><input type="checkbox" id="aceito" name="aceito" aria-describedby="e-aceito"><span>Autorizo a Igreja Batista Atitude Lisboa a guardar estes dados e a contactar-me sobre este pedido.</span></label>
+<p class="erro" id="e-aceito"></p>
 <button class="bt esc" id="env"></button></form></div>
 <div id="dok" hidden tabindex="-1"><h2 id="okt"></h2><p class="lead" id="okp"></p><p class="nota" style="margin:18px 0 26px">Isto é um protótipo: o pedido não foi enviado nem guardado.</p><button class="bt esc" id="okf">Voltar à página</button></div>
 </div></dialog>

@@ -4,7 +4,7 @@ import { REDES, CORES } from '../data/conteudo.js';
 import { imagem } from '../data/imagens.js';
 ---
 <section class="redes" id="redes">
-<div class="w" style="padding-top:var(--sec)"><div class="cab"><h2>Quatro redes, uma só família</h2><p class="lead">Cada GV pertence a uma das redes da Atitude Lisboa. Todas têm a mesma porta aberta: escolha uma, ou deixe que a encontremos consigo.</p></div></div>
+<div class="w" style="padding-top:var(--sec)"><div class="cab"><h2>Quatro redes, uma só família</h2><p class="lead">Cada GV pertence a uma das redes da Atitude Lisboa. Toque numa para começar.</p></div></div>
 <div class="pais espera" id="pais">{REDES.map(([n, f, l, k], i) => (<button class:list={['rede', k]} data-form="gv" data-rede={`Rede ${n}`} style={`--c:${CORES[n]};--f:${f};--l:${l};--at:${i * 110}ms`} aria-label={`Rede ${n}: quero fazer parte`}><span class="n">Rede<br />{n}</span><Image src={imagem(`rede-${n.toLowerCase()}.webp`)} widths={[320, 480, 900]} sizes="(min-width:900px) 30vw, 58vw" alt="" /></button>))}</div>
-<div class="w fim"><p class="lead">Deixe o seu contacto e ajudamos a encontrar o grupo certo.</p><button class="bt lar" data-form="gv">Eu quero fazer parte de um GV</button></div>
+<div class="w fim"><p class="lead">Não sabe qual escolher? Deixe o contacto e ajudamos.</p><button class="bt lar" data-form="gv">Eu quero fazer parte de um GV</button></div>
 </section>

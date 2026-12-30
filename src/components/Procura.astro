@@ -8,5 +8,5 @@ const fotos = [...new Set(PROCURAS.map((o) => o[4]))];
 <div class="w duas"><div><h2>O que procura hoje?</h2><div id="ops">{PROCURAS.map(([t, p, b], i) => (<><h3><button class="op" id={`op${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`r${i}`}>{t}</button></h3><div class:list={['res', { ab: !i }]} id={`r${i}`}><div><p>{p}</p><button class="bt esc" data-ir={i}>{b}</button></div></div></>))}</div></div>
 <div class="foto" id="fotos">{fotos.map((f, i) => (<Image src={imagem(f)} class={i ? undefined : 'on'} widths={[400, 700, 1000]} sizes="(min-width:900px) 42vw, 92vw" alt={PROCURAS.find((o) => o[4] === f)[5]} />))}</div></div>
 <div class="w casa"><h3>Há espaço para toda a casa</h3>
-<dl><div><dt>Crianças</dt><dd>O Kids recebe os mais novos.</dd></div><div><dt>Jovens</dt><dd>O Frontline é o encontro da juventude.</dd></div><div><dt>Mulheres</dt><dd>Encontro de Mulheres, na agenda da igreja.</dd></div><div><dt>Homens</dt><dd>Encontro dos Homens, na agenda da igreja.</dd></div></dl></div>
+<dl><div><dt>Crianças</dt><dd>Kids</dd></div><div><dt>Jovens</dt><dd>Frontline</dd></div><div><dt>Mulheres</dt><dd>Encontro de Mulheres</dd></div><div><dt>Homens</dt><dd>Encontro dos Homens</dd></div></dl></div>
 </section>

@@ -28,7 +28,7 @@ const fts=[...new Set(PROCURAS.map(o=>o[4]))];
 PROCURAS.forEach((o,i)=>$('op'+i).addEventListener('click',()=>{PROCURAS.forEach((_,j)=>{$('op'+j).setAttribute('aria-expanded',i===j);$('r'+j).classList.toggle('ab',i===j)});[...$('fotos').children].forEach((im,j)=>im.classList.toggle('on',fts[j]===o[4]))}));
 
 /* ---------- eventos ---------- */
-EVENTOS.forEach((e,i)=>{if(e.quando&&local(e.quando)+4*36e5<ag)$('quando'+i).textContent='Último: '+e.q});
+EVENTOS.forEach((e,i)=>{if(e.quando&&local(e.quando)+4*36e5<ag){const p=$('quando'+i);p.classList.add('passou');p.lastElementChild.append(' (já passou)')}});
 // Carrossel: passa sozinho a cada ESPERA ms e volta ao início. Pára no botão de pausa, com o rato ou o teclado
 // em cima, fora do ecrã e com um formulário aberto; depois de um toque, espera TOQUE ms. Não anda com "reduzir movimento".
 const ESPERA=4500,TOQUE=8000,DURA=420;
@@ -76,28 +76,34 @@ mapa($('mapaig'),MORADA,16,[Object.assign([...IGREJA],{cor:'#ff7500'})],'Mapa co
 /* ---------- código postal ---------- */
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const nkm=d=>d<1?'menos de 1 km':`cerca de ${Math.round(d)} km`;
-const abreCP=()=>{$('cpbox').classList.add('ab');$('abrecp').setAttribute('aria-expanded','true');setTimeout(()=>{$('fcp').scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'});$('codpostal').focus({preventScroll:true})},calmo?0:350)};
-$('abrecp').addEventListener('click',abreCP);
-$('codpostal').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d});
+const abreCP=()=>{$('gv').scrollIntoView({behavior:calmo?'auto':'smooth'});$('codpostal').focus({preventScroll:true});setTimeout(()=>$('cpbox').scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'}),60)};
+for(const c of ['codpostal','cpcapa'])$(c).addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d});
 let casa,lista;
 const mostra=i=>{const g=lista[i];
  $('achtxt').innerHTML=`<p>${i?'Outro GV perto de si':'O GV mais perto de si'}</p><h3>GV ${g.n}</h3><p class="rd" style="--c:${C[g.r]}">Rede ${g.r}</p><p>Encontro à ${g.d}, a ${nkm(g.k)} de si.</p><button class="bt esc" data-form="gv" data-rede="Rede ${g.r}" data-gv="${g.n}">Quero conhecer este GV</button><div class="out">${lista.map((o,j)=>j===i?'':`<button data-ver="${j}"><span>GV ${o.n}</span><span>${nkm(o.k)}</span></button>`).join('')}</div><p class="nota" style="margin-top:14px">Grupo de exemplo. O mapa mostra a zona; a morada da casa é dada no contacto.</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=${g.la},${g.lo}" target="_blank" rel="noopener">Ver a zona no Google Maps</a></p>`;
  mapa($('mapagv'),`${g.la},${g.lo}`,14,[Object.assign([g.la,g.lo],{cor:C[g.r]}),Object.assign([casa[0],casa[1]],{casa:1})],`Mapa com a zona do GV ${g.n}`)};
-$('fcp').addEventListener('submit',async e=>{e.preventDefault();const v=$('codpostal').value,{default:CP4}=await import('../data/codigos-postais.js'),c=CP4[v.slice(0,4)],m=!/^\d{4}(-\d{3})?$/.test(v)?'Escreva os 4 ou 7 algarismos do código postal, por exemplo 2735-309.':!c?'Não encontrámos este código postal. Confirme os primeiros 4 algarismos.':'';
- $('ecp').textContent=m;$('codpostal').setAttribute('aria-invalid',!!m);if(m){$('ach').hidden=true;return}
+// A mesma pesquisa serve a capa e a secção dos GVs; o resultado aparece sempre na secção.
+const pesquisa=async(campo,erro)=>{const v=campo.value.trim(),bt=campo.form.querySelector('button');bt.setAttribute('aria-busy','true');let CP4;try{({default:CP4}=await import('../data/codigos-postais.js'))}catch{}bt.removeAttribute('aria-busy');
+ const c=CP4?.[v.slice(0,4)],m=!CP4?'Não foi possível carregar os códigos postais. Verifique a ligação e tente de novo.':!/^\d{4}(-\d{3})?$/.test(v)?'Escreva os 4 ou 7 algarismos, por exemplo 2735-309.':!c?'Não encontrámos este código postal. Confirme os primeiros 4 algarismos.':'';
+ erro.textContent=m;campo.setAttribute('aria-invalid',!!m);if(m){campo.focus();return}
+ $('codpostal').value=v;$('ecp').textContent='';$('codpostal').setAttribute('aria-invalid','false');
  casa=c;lista=GVS.map(g=>({...g,k:km(c[0],c[1],g.la,g.lo)})).sort((a,b)=>a.k-b.k).slice(0,3);$('ach').hidden=false;
  if(lista[0].k>60){$('achtxt').innerHTML='<h3>Ainda não há um GV na sua zona</h3><p>Deixe o seu contacto e avisamos quando abrir um grupo mais perto.</p><button class="bt esc" data-form="gv">Deixar contacto</button>';mapa($('mapagv'),MORADA,12,[Object.assign([...IGREJA],{cor:'#ff7500'})],'Mapa com a Atitude Lisboa')}
  else mostra(0);
- $('ach').scrollIntoView({behavior:calmo?'auto':'smooth',block:'nearest'})});
+ $('cpbox').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'})};
+$('fcp').addEventListener('submit',e=>{e.preventDefault();pesquisa($('codpostal'),$('ecp'))});
+$('fcapa').addEventListener('submit',e=>{e.preventDefault();pesquisa($('cpcapa'),$('ecapa'))});
 
 /* ---------- formulário ---------- */
 let tipo='gv';
-const abre=(t,rede,gv)=>{tipo=t;const f=FORMS[t];$('dt').textContent=gv?`Quero conhecer o GV ${gv}`:f[0];$('dp').textContent=f[1];$('env').textContent=gv?'Pedir contacto':f[2];$('lrede').hidden=t!=='gv';if(rede)$('rede').value=rede;$('dform').hidden=false;$('dok').hidden=true;$('egv').textContent='';$('dlg').showModal()};
+const CAMPOS=['nome','email','tel','aceito'],poe=(i,m)=>{$('e-'+i).textContent=m||'';$(i).setAttribute('aria-invalid',!!m)},limpa=()=>CAMPOS.forEach(i=>poe(i));
+CAMPOS.forEach(i=>$(i).addEventListener('input',()=>poe(i)));
+const abre=(t,rede,gv)=>{tipo=t;const f=FORMS[t];$('dt').textContent=gv?`Quero conhecer o GV ${gv}`:f[0];$('dp').textContent=f[1];$('env').textContent=gv?'Pedir contacto':f[2];$('lrede').hidden=t!=='gv';if(rede)$('rede').value=rede;$('dform').hidden=false;$('dok').hidden=true;limpa();$('dlg').showModal()};
 $('fechar').addEventListener('click',()=>$('dlg').close());$('okf').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('fgv').addEventListener('submit',e=>{e.preventDefault();
  const n=$('nome').value.trim(),t=$('tel').value.replace(/\D/g,''),er=[['nome',!/\S+\s+\S+/.test(n),'Escreva o nome e o apelido.'],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()),'Confirme o email: falta algo, como o @ ou o domínio.'],['tel',$('ind').value==='Portugal'?!/^[29]\d{8}$/.test(t):$('ind').value==='Brasil'?!/^\d{10,11}$/.test(t):!/^\d{6,14}$/.test(t),'Confirme o número de telefone para o país escolhido.'],['aceito',!$('aceito').checked,'Precisamos da sua autorização para o contactar.']];
- er.forEach(([i,m])=>$(i).setAttribute('aria-invalid',m));const p=er.find(x=>x[1]);$('egv').textContent=p?p[2]:'';if(p){$(p[0]).focus();return}
+ er.forEach(([i,m,t])=>poe(i,m&&t));const p=er.find(x=>x[1]);if(p){$(p[0]).focus();return}
  // LIGAR AQUI o envio real dos dados (CRM, email ou folha de cálculo).
  $('okt').textContent=`Obrigado, ${n.split(/\s+/)[0]}`;$('okp').textContent=FORMS[tipo][3];$('fgv').reset();$('dform').hidden=true;$('dok').hidden=false;$('dok').focus()});
 

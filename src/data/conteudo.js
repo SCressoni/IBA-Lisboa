@@ -2,9 +2,9 @@
 
 // Eventos: "quando" (AAAA-MM-DDTHH:MM, hora de Lisboa) serve para marcar os que já passaram.
 export const EVENTOS=[
- {t:'Culto da Virada',quando:'2026-12-31T22:00',q:'Quinta-feira, 31 de dezembro, a partir das 22h',p:'Uma noite de gratidão pelo que Deus fez e de expectativa pelo que ainda vai fazer. Traga a família e entre em 2027 connosco.',cta:'Ver como chegar',href:'#morada',arte:1},
- {t:'Ceia do Senhor',q:'Próxima data a anunciar no Instagram',p:'Partilhamos o pão e o cálice em memória de Jesus, como uma só família à volta da mesma mesa.',imagem:'ceia.jpg',alt:'Mãos a segurar o pão e o cálice, com o título Ceia do Senhor',cta:'Seguir no Instagram',href:'https://www.instagram.com/atitudelisboa/'},
- {t:'Batismo',quando:'2026-12-20T10:00',q:'20 de dezembro, 10h',p:'O batismo nas águas é a forma pública de dizer: agora caminho com Jesus. Se quer dar este passo, fale connosco.',imagem:'batismo.jpg',alt:'Cartaz do Batismo nas águas, 20 de dezembro às 10h',cta:'Quero ser batizado',form:'batismo'}];
+ {t:'Culto da Virada',quando:'2026-12-31T22:00',q:'Quinta-feira, 31 de dezembro, a partir das 22h',dia:['31','de dezembro','quinta-feira, a partir das 22h'],p:'Uma noite de gratidão pelo que Deus fez e de expectativa pelo que ainda vai fazer. Traga a família e entre em 2027 connosco.',cta:'Ver como chegar',href:'#morada',arte:1},
+ {t:'Ceia do Senhor',q:'Próxima data a anunciar no Instagram',dia:['','Data a anunciar','siga o Instagram para saber primeiro'],p:'Partilhamos o pão e o cálice em memória de Jesus, como uma só família à volta da mesma mesa.',imagem:'ceia.jpg',alt:'Mãos a segurar o pão e o cálice, com o título Ceia do Senhor',cta:'Seguir no Instagram',href:'https://www.instagram.com/atitudelisboa/'},
+ {t:'Batismo',quando:'2026-12-20T10:00',q:'20 de dezembro, 10h',dia:['20','de dezembro','domingo, às 10h'],p:'O batismo nas águas é a forma pública de dizer: agora caminho com Jesus. Se quer dar este passo, fale connosco.',imagem:'batismo.jpg',alt:'Cartaz do Batismo nas águas, 20 de dezembro às 10h',cta:'Quero ser batizado',form:'batismo'}];
 
 // Grupos de Vida: EXEMPLOS. Substituir pelos grupos reais (usar a zona, não a morada da casa).
 export const CORES={Azul:'#1746d1',Laranja:'#ff7500',Vermelha:'#c8140a',Branca:'#fff6e4'};
@@ -12,11 +12,11 @@ export const GVS=[['Cacém',38.768,-9.298,'Azul','segunda-feira'],['Rio de Mouro
 
 // Secção "O que procura hoje?": [pergunta, resposta, botão, destino, imagem, texto alternativo]
 export const PROCURAS=[
- ['Um novo sentido para a vida','Não precisa de ter as respostas todas para entrar. Venha num domingo, às 10h, e ouça com calma.','Ver como chegar','#morada','louvor.jpg','Mulher a cantar com o braço erguido durante o culto'],
- ['Uma igreja em Lisboa','Estamos em São Marcos, no Cacém, com culto ao domingo às 10h e à quarta às 20h30. À porta há sempre alguém para o receber.','Ver a morada','#morada','cumprimento.jpg','Voluntária da receção a cumprimentar uma visitante'],
- ['Um grupo de oração','Nos Grupos de Vida oramos uns pelos outros, em casa, com pessoas que ficam a saber o seu nome.','Encontrar um GV','cp','abraco.jpg','Duas pessoas a abraçar-se à chegada'],
+ ['Um novo sentido para a vida','Não precisa de ter as respostas todas para entrar. Venha num domingo, às 10h, e ouça com calma.','Ver como chegar','#morada','cumprimento.jpg','Voluntária da receção a cumprimentar uma visitante'],
+ ['Uma igreja em Lisboa','Estamos em São Marcos, no Cacém, com culto ao domingo às 10h e à quarta às 20h30. À porta há sempre alguém para o receber.','Ver a morada','#morada','rececao.jpg','Equipa de acolhimento com cartazes de boas-vindas'],
+ ['Um grupo de oração','Nos Grupos de Vida oramos uns pelos outros, em casa, com pessoas que ficam a saber o seu nome.','Encontrar um GV','cp','louvor.jpg','Mulher a cantar com o braço erguido durante o culto'],
  ['Respostas sobre fé e espiritualidade','Traga as perguntas difíceis. O Culto da Resposta é à quarta-feira, às 20h30, e pode vir só para ouvir.','Ver como chegar','#morada','rececao.jpg','Equipa de acolhimento com cartazes de boas-vindas'],
- ['Ajuda para um momento difícil','Ninguém deve atravessar isto sem companhia. Deixe o seu contacto para conversar em particular com alguém da igreja.','Quero falar com alguém','falar','abraco.jpg','Duas pessoas a abraçar-se à chegada']];
+ ['Ajuda para um momento difícil','Ninguém deve atravessar isto sem companhia. Deixe o seu contacto para conversar em particular com alguém da igreja.','Quero falar com alguém','falar','cumprimento.jpg','Voluntária da receção a cumprimentar uma visitante']];
 
 // Formulários: [título, introdução, botão, mensagem final]
 export const FORMULARIOS={
