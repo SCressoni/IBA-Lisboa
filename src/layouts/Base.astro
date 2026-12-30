@@ -17,6 +17,12 @@ const p = (f) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${f}`;
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<script is:inline>
+/* A página abre sempre no início: não repõe a posição anterior nem salta para a secção que esteja no endereço. */
+history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true });
+</script>
 <title>{titulo}</title>
 <meta name="description" content={descricao} />
 <meta name="robots" content={indexar ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
