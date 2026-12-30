@@ -4,11 +4,12 @@ import { EVENTOS } from '../data/conteudo.js';
 import { imagem } from '../data/imagens.js';
 ---
 <section class="sec ev" id="eventos">
+<div class="amb" id="amb" aria-hidden="true">{EVENTOS.map((e, i) => <div class:list={[{ on: !i }]}>{e.imagem && <Image src={imagem(e.imagem)} width={64} alt="" />}</div>)}</div>
 <div class="w cab"><h2>Eventos do mês</h2><div class="setas"><button id="ant" aria-label="Evento anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 4 7 12l8 8"/></svg></button><button id="seg" aria-label="Evento seguinte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
-<div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Carrossel de eventos">{EVENTOS.map((e, i) => (
-<article class="slide"><div class="img">{e.arte
+<div class="trilho" id="trilho" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Carrossel de eventos">{EVENTOS.map((e, i) => (
+<article class="slide" data-p={i === 0 ? 0 : i === 1 ? 1 : i === EVENTOS.length - 1 ? -1 : 2}><div class="img">{e.arte
 ? <div class="v27"><svg viewBox="0 0 450 515" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="225" y="342" text-anchor="middle" font-family="Inter Tight Variable,Inter,sans-serif" font-weight="700" font-size="372" letter-spacing="-20" fill="#d00000">27</text></svg><svg class="m" viewBox="1640 330 380 465" aria-hidden="true"><use href="#amp" fill="#fff6e4"/></svg><b aria-hidden="true">Culto<br />da Virada</b></div>
-: <Image src={imagem(e.imagem)} widths={[400, 640, 900]} sizes="(min-width:900px) 36vw, 84vw" alt={e.alt} />}</div>
+: <Image src={imagem(e.imagem)} widths={[400, 640, 900]} sizes="(min-width:900px) 34vw, 80vw" alt={e.alt} />}</div>
 <div class="d"><h3>{e.t}</h3><p class="q" id={`quando${i}`}>{e.dia[0] && <b>{e.dia[0]}</b>}<span><strong>{e.dia[1]}</strong>{e.dia[2]}</span></p><p>{e.p}</p>{e.form
 ? <button class="bt esc" data-form={e.form}>{e.cta}</button>
 : <a class="bt esc" href={e.href} {...(e.href[0] === '#' ? {} : { target: '_blank', rel: 'noopener' })}>{e.cta}</a>}</div></article>))}</div>

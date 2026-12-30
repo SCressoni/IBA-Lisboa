@@ -29,34 +29,6 @@ PROCURAS.forEach((o,i)=>$('op'+i).addEventListener('click',()=>{PROCURAS.forEach
 
 /* ---------- eventos ---------- */
 EVENTOS.forEach((e,i)=>{if(e.quando&&local(e.quando)+4*36e5<ag){const p=$('quando'+i);p.classList.add('passou');p.lastElementChild.append(' (já passou)')}});
-// Carrossel: passa sozinho a cada ESPERA ms e volta ao início. Pára no botão de pausa, com o rato ou o teclado
-// em cima, fora do ecrã e com um formulário aberto; depois de um toque, espera TOQUE ms. Não anda com "reduzir movimento".
-const ESPERA=4500,TOQUE=8000,DURA=420;
-const tr=$('trilho'),cards=[...tr.children],passos=[...document.querySelectorAll('.passo')];
-const alvo=i=>Math.min(cards[i].offsetLeft-cards[0].offsetLeft,tr.scrollWidth-tr.clientWidth);
-const perto=()=>cards.reduce((m,_,i)=>Math.abs(alvo(i)-tr.scrollLeft)<Math.abs(alvo(m)-tr.scrollLeft)?i:m,0);
-let atual=0,anim=0,relogio=0,parado=calmo,visto=false,sobre=false,toque=0;
-const marca=i=>{atual=i;passos.forEach((p,j)=>j===i?p.setAttribute('aria-current','true'):p.removeAttribute('aria-current'))};
-const solta=()=>{cancelAnimationFrame(anim);anim=0;tr.classList.remove('move')};
-const vai=i=>{i=(i+cards.length)%cards.length;solta();marca(i);const de=tr.scrollLeft,ate=alvo(i);if(calmo||Math.abs(ate-de)<2){tr.scrollLeft=ate;return}
- tr.classList.add('move');const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/DURA));tr.scrollLeft=de+(ate-de)*(1-(1-k)**3);if(k<1)anim=requestAnimationFrame(f);else solta()};anim=requestAnimationFrame(f)};
-const auto=()=>{clearTimeout(relogio);const pode=!parado&&visto&&!sobre&&!document.hidden&&!document.querySelector('dialog[open]'),falta=toque-Date.now();
- $('passos').classList.toggle('auto',pode&&falta<=0);if(!pode)return;if(falta>0){relogio=setTimeout(auto,falta);return}
- relogio=setTimeout(()=>{vai(atual+1);auto()},ESPERA)};
-const mexeu=()=>{toque=Date.now()+TOQUE;auto()};
-$('passos').style.setProperty('--dur',ESPERA+'ms');
-$('ant').addEventListener('click',()=>{vai(atual-1);mexeu()});$('seg').addEventListener('click',()=>{vai(atual+1);mexeu()});passos.forEach((p,i)=>p.addEventListener('click',()=>{vai(i);mexeu()}));
-tr.addEventListener('scroll',()=>{if(!anim){const i=perto();if(i!==atual)marca(i)}},{passive:true});
-tr.addEventListener('pointerdown',()=>{solta();mexeu()});tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){solta();mexeu()}},{passive:true});
-tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){sobre=true;auto()}});tr.addEventListener('pointerleave',()=>{sobre=false;auto()});
-tr.addEventListener('focusin',()=>{if(tr.matches(':has(:focus-visible)')||document.activeElement.matches(':focus-visible')){sobre=true;auto()}});tr.addEventListener('focusout',()=>{sobre=false;auto()});
-tr.addEventListener('keydown',e=>{if(e.target===tr&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();vai(atual+(e.key==='ArrowRight'?1:-1));mexeu()}});
-const botao=()=>{$('pausa').classList.toggle('parada',parado);$('pausa').setAttribute('aria-label',parado?'Ligar a passagem automática':'Parar a passagem automática')};
-$('pausa').hidden=calmo;$('pausa').addEventListener('click',()=>{parado=!parado;toque=0;botao();auto()});
-new IntersectionObserver(e=>{visto=e[0].isIntersecting;auto()},{threshold:.35}).observe(tr);document.addEventListener('visibilitychange',auto);
-document.querySelectorAll('dialog').forEach(d=>new MutationObserver(auto).observe(d,{attributes:true,attributeFilter:['open']}));
-addEventListener('resize',()=>{if(!anim)tr.scrollLeft=alvo(atual)});
-
 /* ---------- mapas ---------- */
 // Google Maps incorporado. Onde o site que aloja a página não deixar carregá-lo, fica o mapa desenhado.
 let google=true;
@@ -77,12 +49,11 @@ mapa($('mapaig'),MORADA,16,[Object.assign([...IGREJA],{cor:'#ff7500'})],'Mapa co
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const nkm=d=>d<1?'menos de 1 km':`cerca de ${Math.round(d)} km`;
 const abreCP=()=>{$('gv').scrollIntoView({behavior:calmo?'auto':'smooth'});$('codpostal').focus({preventScroll:true});setTimeout(()=>$('cpbox').scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'}),60)};
-for(const c of ['codpostal','cpcapa'])$(c).addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d});
+$('codpostal').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d});
 let casa,lista;
 const mostra=i=>{const g=lista[i];
  $('achtxt').innerHTML=`<p>${i?'Outro GV perto de si':'O GV mais perto de si'}</p><h3>GV ${g.n}</h3><p class="rd" style="--c:${C[g.r]}">Rede ${g.r}</p><p>Encontro à ${g.d}, a ${nkm(g.k)} de si.</p><button class="bt esc" data-form="gv" data-rede="Rede ${g.r}" data-gv="${g.n}">Quero conhecer este GV</button><div class="out">${lista.map((o,j)=>j===i?'':`<button data-ver="${j}"><span>GV ${o.n}</span><span>${nkm(o.k)}</span></button>`).join('')}</div><p class="nota" style="margin-top:14px">Grupo de exemplo. O mapa mostra a zona; a morada da casa é dada no contacto.</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=${g.la},${g.lo}" target="_blank" rel="noopener">Ver a zona no Google Maps</a></p>`;
  mapa($('mapagv'),`${g.la},${g.lo}`,14,[Object.assign([g.la,g.lo],{cor:C[g.r]}),Object.assign([casa[0],casa[1]],{casa:1})],`Mapa com a zona do GV ${g.n}`)};
-// A mesma pesquisa serve a capa e a secção dos GVs; o resultado aparece sempre na secção.
 const pesquisa=async(campo,erro)=>{const v=campo.value.trim(),bt=campo.form.querySelector('button');bt.setAttribute('aria-busy','true');let CP4;try{({default:CP4}=await import('../data/codigos-postais.js'))}catch{}bt.removeAttribute('aria-busy');
  const c=CP4?.[v.slice(0,4)],m=!CP4?'Não foi possível carregar os códigos postais. Verifique a ligação e tente de novo.':!/^\d{4}(-\d{3})?$/.test(v)?'Escreva os 4 ou 7 algarismos, por exemplo 2735-309.':!c?'Não encontrámos este código postal. Confirme os primeiros 4 algarismos.':'';
  erro.textContent=m;campo.setAttribute('aria-invalid',!!m);if(m){campo.focus();return}
@@ -92,7 +63,6 @@ const pesquisa=async(campo,erro)=>{const v=campo.value.trim(),bt=campo.form.quer
  else mostra(0);
  $('cpbox').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'})};
 $('fcp').addEventListener('submit',e=>{e.preventDefault();pesquisa($('codpostal'),$('ecp'))});
-$('fcapa').addEventListener('submit',e=>{e.preventDefault();pesquisa($('cpcapa'),$('ecapa'))});
 
 /* ---------- formulário ---------- */
 let tipo='gv';

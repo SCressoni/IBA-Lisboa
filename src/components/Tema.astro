@@ -2,16 +2,19 @@
 import eco from '../assets/eco-tema.svg?url';
 ---
 <section class="tema" id="tema">
-<div class="cena" id="cena"><div class="preso">
-<div class="simb"><div class="amp" id="amp"><img class="eco" src={eco} loading="lazy" alt=""><svg viewBox="1640 330 380 465" role="img" aria-label="Símbolo do tema 2027, Compromisso &amp; Paixão">
-<g id="g1" style="--x:-170px;--y:-150px;--r:-70deg"><use href="#amp" clip-path="url(#k1)" fill="#ff9d00"/></g>
-<g id="g2" style="--x:-220px;--y:130px;--r:60deg"><use href="#amp" clip-path="url(#k2)" fill="#ff0d00"/></g>
-<g id="g3" style="--x:240px;--y:40px;--r:80deg"><use href="#amp" clip-path="url(#k3)" fill="#fff"/></g></svg></div></div>
+<div class="cena" id="cena" data-f="0" role="region" aria-roledescription="carrossel" aria-label="Compromisso e Paixão, em três frases">
+<i class="cor c1"></i><i class="cor c2"></i>
+<div class="palcot">
+<div class="simb"><div class="amp"><img class="eco" src={eco} width="900" height="1101" alt=""><svg viewBox="1640 330 380 465" role="img" aria-label="Símbolo do tema 2027, Compromisso &amp; Paixão">
+<use class="vulto" href="#amp"/><g id="g1"><use href="#amp" clip-path="url(#k1)"/></g><g id="g2"><use href="#amp" clip-path="url(#k2)"/></g><g id="g3"><use href="#amp" clip-path="url(#k3)"/></g></svg></div></div>
 <div class="fases" id="fases">
-<p class="on" style="--c:#ff9d00"><b>Compromisso sem paixão</b>vira obrigação.</p>
-<p style="--c:#ff3a24"><b>Paixão sem compromisso</b>vira empolgação passageira.</p>
-<p>A paixão faz a promessa. O compromisso cumpre-a.</p>
-</div></div></div>
+<p class="on"><b>Compromisso sem paixão</b> vira obrigação.</p>
+<p><b>Paixão sem compromisso</b> vira empolgação passageira.</p>
+<p>A paixão faz a promessa. <b>O compromisso cumpre-a.</b></p>
+</div></div>
+<div class="w passos" id="passost">{['Compromisso sem paixão', 'Paixão sem compromisso', 'Compromisso e paixão'].map((t, i) => <button class="passo" aria-label={t} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}
+<button class="pausa" id="pausat" aria-label="Parar a passagem automática"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p1" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="p2" d="M7 4v16l13-8z"/></svg></button></div>
+</div>
 <div class="w sobre"><div><h2><svg viewBox="130 330 2775 465" role="img" aria-label="Compromisso &amp; Paixão, tema 2027"><use href="#tema27"/></svg></h2></div>
 <div><blockquote>«Nunca lhes falte o zelo, sejam fervorosos no espírito, sirvam ao Senhor.»<cite>Romanos 12:11</cite></blockquote>
 <p class="lead">Em 2027 queremos viver as duas coisas juntas. É um convite para deixar de assistir e passar a fazer parte.</p>

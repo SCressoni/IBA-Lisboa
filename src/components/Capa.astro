@@ -1,19 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import pastor from '../assets/pastor.webp';
+import fundo from '../assets/pastor-fundo.webp';
 ---
 <section class="capa" id="capa">
 <canvas id="lava" aria-hidden="true"></canvas>
 <div class="palco">
-<Image class="pastor" src={pastor} widths={[480,640,1000,1348]} sizes="(min-width:900px) 45vw, 80vw" loading="eager" fetchpriority="high" alt="Pastor da Atitude Lisboa a pregar junto ao púlpito, com microfone na mão" />
+<Image class="fundo" src={fundo} widths={[480,800,1100]} sizes="(min-width:900px) 70vw, 90vw" loading="eager" alt="" />
+<svg class="simbolo" viewBox="1640 330 380 465" aria-hidden="true"><defs><linearGradient id="fogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc163"/><stop offset=".45" stop-color="#ff7a00"/><stop offset="1" stop-color="#d11a00"/></linearGradient></defs><use href="#amp" fill="url(#fogo)"/></svg>
+<Image class="pastor" src={pastor} widths={[480,640,1000,1348]} sizes="(min-width:900px) 55vw, 90vw" loading="eager" fetchpriority="high" alt="Pastor da Atitude Lisboa a pregar junto ao púlpito, com microfone na mão" />
 </div>
 <div class="w txt">
 <h1><span><i>Há um lugar</i></span><span><i>para si nesta</i></span><span><i>família.</i></span></h1>
-<p class="lead">Somos a Igreja Batista Atitude, em São&nbsp;Marcos, no&nbsp;Cacém.</p>
-<form class="busca" id="fcapa" novalidate>
-<label for="cpcapa">Encontre um Grupo de Vida perto de casa</label>
-<div class="linhacp"><input class="campo" id="cpcapa" name="codigo-postal" inputmode="numeric" autocomplete="postal-code" enterkeyhint="search" maxlength="8" placeholder="Código postal" aria-describedby="ecapa"><button class="bt lar">Procurar</button></div>
-<p class="erro" id="ecapa" role="alert"></p></form>
-<a class="ligacao" href="#morada">Quero visitar no domingo, às 10h</a>
+<p class="lead">Somos a Igreja Batista Atitude em São&nbsp;Marcos, no&nbsp;Cacém. Venha a um culto ou a um Grupo de Vida perto de&nbsp;casa.</p>
+<div class="bts"><a class="bt" href="#morada">Quero visitar</a><button class="bt lin" data-abrir-cp>Encontrar um GV</button></div>
 </div>
 </section>
