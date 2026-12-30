@@ -53,9 +53,10 @@ if(!calmo){addEventListener('scroll',agenda,{passive:true});addEventListener('re
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!fv){fv=true;ft=performance.now();requestAnimationFrame(fa)}else if(!v)fv=false}).observe($('faixa'))}
 
 /* carrossel: os cartazes rodam e recuam ao sair do centro */
-const tr=$('trilho'),roda=()=>{const m=tr.scrollWidth-tr.clientWidth;$('linha').style.setProperty('--t',m>0?(tr.scrollLeft/m).toFixed(3):0);if(calmo)return;
- const b=parseFloat(getComputedStyle(tr).paddingLeft);[...tr.children].forEach(s=>{const v=lim((s.offsetLeft-tr.offsetLeft-b-tr.scrollLeft)/s.offsetWidth,-1,1);s.style.setProperty('--v',v.toFixed(3));s.style.setProperty('--a',Math.abs(v).toFixed(3))})};
-tr.addEventListener('scroll',()=>requestAnimationFrame(roda),{passive:true});addEventListener('resize',roda);addEventListener('load',roda);
+const tr=$('trilho'),cart=[...tr.children];let medC=[],rp=0;
+const medeC=()=>{const b=parseFloat(getComputedStyle(tr).paddingLeft);medC=cart.map(s=>[s.offsetLeft-tr.offsetLeft-b,s.offsetWidth]);roda()};
+const roda=()=>{rp=0;if(calmo)return;const x=tr.scrollLeft;cart.forEach((s,i)=>{const v=lim((medC[i][0]-x)/medC[i][1],-1,1);s.style.setProperty('--v',v.toFixed(3));s.style.setProperty('--a',Math.abs(v).toFixed(3))})};
+tr.addEventListener('scroll',()=>{rp||=requestAnimationFrame(roda)},{passive:true});new ResizeObserver(medeC).observe(tr);medeC();
 
 /* redes: as famílias entram em cena uma a uma */
 const pais=$('pais');if(calmo)pais.classList.remove('espera');else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){pais.classList.remove('espera');o.disconnect()}},{threshold:.18}).observe(pais);

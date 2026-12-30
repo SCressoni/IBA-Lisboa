@@ -29,10 +29,33 @@ PROCURAS.forEach((o,i)=>$('op'+i).addEventListener('click',()=>{PROCURAS.forEach
 
 /* ---------- eventos ---------- */
 EVENTOS.forEach((e,i)=>{if(e.quando&&local(e.quando)+4*36e5<ag)$('quando'+i).textContent='Último: '+e.q});
-const tr=$('trilho'),passo=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft,anda=d=>tr.scrollBy({left:d*passo(),behavior:calmo?'auto':'smooth'});
-const setas=()=>{$('ant').disabled=tr.scrollLeft<8;$('seg').disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8};
-$('ant').addEventListener('click',()=>anda(-1));$('seg').addEventListener('click',()=>anda(1));tr.addEventListener('scroll',setas,{passive:true});setas();
-tr.addEventListener('keydown',e=>{if(e.target===tr&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+// Carrossel: passa sozinho a cada ESPERA ms e volta ao início. Pára no botão de pausa, com o rato ou o teclado
+// em cima, fora do ecrã e com um formulário aberto; depois de um toque, espera TOQUE ms. Não anda com "reduzir movimento".
+const ESPERA=4500,TOQUE=8000,DURA=420;
+const tr=$('trilho'),cards=[...tr.children],passos=[...document.querySelectorAll('.passo')];
+const alvo=i=>Math.min(cards[i].offsetLeft-cards[0].offsetLeft,tr.scrollWidth-tr.clientWidth);
+const perto=()=>cards.reduce((m,_,i)=>Math.abs(alvo(i)-tr.scrollLeft)<Math.abs(alvo(m)-tr.scrollLeft)?i:m,0);
+let atual=0,anim=0,relogio=0,parado=calmo,visto=false,sobre=false,toque=0;
+const marca=i=>{atual=i;passos.forEach((p,j)=>j===i?p.setAttribute('aria-current','true'):p.removeAttribute('aria-current'))};
+const solta=()=>{cancelAnimationFrame(anim);anim=0;tr.classList.remove('move')};
+const vai=i=>{i=(i+cards.length)%cards.length;solta();marca(i);const de=tr.scrollLeft,ate=alvo(i);if(calmo||Math.abs(ate-de)<2){tr.scrollLeft=ate;return}
+ tr.classList.add('move');const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/DURA));tr.scrollLeft=de+(ate-de)*(1-(1-k)**3);if(k<1)anim=requestAnimationFrame(f);else solta()};anim=requestAnimationFrame(f)};
+const auto=()=>{clearTimeout(relogio);const pode=!parado&&visto&&!sobre&&!document.hidden&&!document.querySelector('dialog[open]'),falta=toque-Date.now();
+ $('passos').classList.toggle('auto',pode&&falta<=0);if(!pode)return;if(falta>0){relogio=setTimeout(auto,falta);return}
+ relogio=setTimeout(()=>{vai(atual+1);auto()},ESPERA)};
+const mexeu=()=>{toque=Date.now()+TOQUE;auto()};
+$('passos').style.setProperty('--dur',ESPERA+'ms');
+$('ant').addEventListener('click',()=>{vai(atual-1);mexeu()});$('seg').addEventListener('click',()=>{vai(atual+1);mexeu()});passos.forEach((p,i)=>p.addEventListener('click',()=>{vai(i);mexeu()}));
+tr.addEventListener('scroll',()=>{if(!anim){const i=perto();if(i!==atual)marca(i)}},{passive:true});
+tr.addEventListener('pointerdown',()=>{solta();mexeu()});tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){solta();mexeu()}},{passive:true});
+tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){sobre=true;auto()}});tr.addEventListener('pointerleave',()=>{sobre=false;auto()});
+tr.addEventListener('focusin',()=>{if(tr.matches(':has(:focus-visible)')||document.activeElement.matches(':focus-visible')){sobre=true;auto()}});tr.addEventListener('focusout',()=>{sobre=false;auto()});
+tr.addEventListener('keydown',e=>{if(e.target===tr&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();vai(atual+(e.key==='ArrowRight'?1:-1));mexeu()}});
+const botao=()=>{$('pausa').classList.toggle('parada',parado);$('pausa').setAttribute('aria-label',parado?'Ligar a passagem automática':'Parar a passagem automática')};
+$('pausa').hidden=calmo;$('pausa').addEventListener('click',()=>{parado=!parado;toque=0;botao();auto()});
+new IntersectionObserver(e=>{visto=e[0].isIntersecting;auto()},{threshold:.35}).observe(tr);document.addEventListener('visibilitychange',auto);
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(auto).observe(d,{attributes:true,attributeFilter:['open']}));
+addEventListener('resize',()=>{if(!anim)tr.scrollLeft=alvo(atual)});
 
 /* ---------- mapas ---------- */
 // Google Maps incorporado. Onde o site que aloja a página não deixar carregá-lo, fica o mapa desenhado.

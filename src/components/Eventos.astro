@@ -12,5 +12,6 @@ import { imagem } from '../data/imagens.js';
 <div class="d"><h3>{e.t}</h3><p class="q" id={`quando${i}`}>{e.q}</p><p>{e.p}</p>{e.form
 ? <button class="bt esc" data-form={e.form}>{e.cta}</button>
 : <a class="bt esc" href={e.href} {...(e.href[0] === '#' ? {} : { target: '_blank', rel: 'noopener' })}>{e.cta}</a>}</div></article>))}</div>
-<div class="w"><div class="linha" id="linha" aria-hidden="true"><i></i></div></div>
+<div class="w passos" id="passos">{EVENTOS.map((e, i) => <button class="passo" aria-label={`Ver ${e.t}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}
+<button class="pausa" id="pausa" aria-label="Parar a passagem automática"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p1" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="p2" d="M7 4v16l13-8z"/></svg></button></div>
 </section>
