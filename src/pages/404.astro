@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página não encontrada | Atitude Lisboa" indexar={false} dados={false}>
+  <main class="w sec">
+    <h1>Esta página não existe</h1>
+    <p class="lead" style="margin:1.5rem 0">O endereço pode ter mudado. Na página inicial estão os horários, a morada e os Grupos de Vida.</p>
+    <a class="bt esc" href={import.meta.env.BASE_URL}>Ir para a página inicial</a>
+  </main>
+</Base>

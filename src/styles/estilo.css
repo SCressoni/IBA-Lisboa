@@ -1,6 +1,6 @@
 /* Atitude Lisboa. Mobile first: a base serve telemóveis; cada @media acrescenta para ecrãs maiores.
    600 tablet pequeno · 900 tablet deitado e portátil · 1200 computador · 1800 e 2400 monitores grandes */
-:root{color-scheme:light;--noite:#090001;--vinho:#260202;--bordo:#700404;--chama:#be2007;--laranja:#ff7500;--creme:#fff6e4;--d:"Inter Tight","Inter",system-ui,sans-serif;--t:"Inter",system-ui,sans-serif;--g:1.25rem;--max:82.5rem;--topo:4rem;--sec:4.75rem;--e:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:light;--noite:#090001;--vinho:#260202;--bordo:#700404;--chama:#be2007;--laranja:#ff7500;--creme:#fff6e4;--d:"Inter Tight Variable","Inter Tight",system-ui,sans-serif;--t:"Inter Variable","Inter",system-ui,sans-serif;--g:1.25rem;--max:82.5rem;--topo:4rem;--sec:4.75rem;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--topo);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--creme);color:var(--vinho);font:1.0625rem/1.6 var(--t);overflow-x:clip}
@@ -71,6 +71,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 /* o que procura */
 .proc .duas{display:grid;gap:2.25rem}
 .proc h2{margin-bottom:1.5rem}
+.proc #ops h3{font:inherit;letter-spacing:inherit}
 .op{display:block;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid #26020226;padding:1rem 0;font:600 clamp(1.25rem,1.1rem + .8vw,1.8rem)/1.2 var(--d);letter-spacing:-.025em;color:#260202b0;transition:color .2s,padding .35s var(--e)}
 .op[aria-expanded=true]{color:var(--chama);padding-left:.8rem}
 .res{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e)}.res>div{overflow:hidden;visibility:hidden;transition:visibility .45s}

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Simbolos from '../components/Simbolos.astro';
+import Topo from '../components/Topo.astro';
+import Capa from '../components/Capa.astro';
+import Horarios from '../components/Horarios.astro';
+import Procura from '../components/Procura.astro';
+import Faixa from '../components/Faixa.astro';
+import Tema from '../components/Tema.astro';
+import Eventos from '../components/Eventos.astro';
+import GruposDeVida from '../components/GruposDeVida.astro';
+import Redes from '../components/Redes.astro';
+import Morada from '../components/Morada.astro';
+import Contribuir from '../components/Contribuir.astro';
+import Rodape from '../components/Rodape.astro';
+import BarraMovel from '../components/BarraMovel.astro';
+import Formulario from '../components/Formulario.astro';
+---
+<Base>
+  <Simbolos />
+  <a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+  <Topo />
+  <main id="conteudo">
+    <Capa />
+    <Horarios />
+    <Procura />
+    <Faixa />
+    <Tema />
+    <Eventos />
+    <GruposDeVida />
+    <Redes />
+    <Morada />
+    <Contribuir />
+  </main>
+  <Rodape />
+  <BarraMovel />
+  <Formulario />
+</Base>
+<noscript><style is:inline>.espera .rede img,.espera .rede .n{translate:0 0!important}</style></noscript>
+<script>
+  import '../scripts/efeitos.js';
+  import '../scripts/app.js';
+</script>

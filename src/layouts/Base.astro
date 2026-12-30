@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter-tight/wght.css';
+import '../styles/estilo.css';
+import letra from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import { SITE } from '../data/site.js';
+import { schema } from '../data/schema.js';
+
+const { titulo = SITE.titulo, descricao = SITE.descricao, indexar = SITE.indexar, dados = true } = Astro.props;
+const raiz = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
+const url = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const partilha = new URL('partilha.jpg', raiz).href;
+const p = (f) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${f}`;
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{titulo}</title>
+<meta name="description" content={descricao} />
+<meta name="robots" content={indexar ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
+{dados && <link rel="canonical" href={url} />}
+<meta name="theme-color" content="#260202" />
+<meta name="format-detection" content="telephone=no" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_PT" />
+<meta property="og:site_name" content={SITE.nome} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={partilha} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Há um lugar para si nesta família. Igreja Batista Atitude Lisboa." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href={p('favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={p('icone-192.png')} type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href={p('icone-180.png')} />
+<link rel="manifest" href={p('manifest.webmanifest')} />
+<link rel="sitemap" href={p('sitemap-index.xml')} />
+<link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
+{dados && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema(raiz, partilha)).replace(/</g, '\\u003c')} />}
+</head>
+<body><slot /></body>
+</html>

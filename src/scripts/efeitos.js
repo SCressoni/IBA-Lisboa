@@ -30,9 +30,6 @@ try{lava()}catch{$('lava')?.remove()}
 /* profundidade da capa com o rato */
 if(!calmo&&rato)$('capa').addEventListener('pointermove',e=>{const s=$('capa').style;s.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));s.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
 
-/* faixa com a assinatura do tema */
-$('faixa').firstElementChild.innerHTML='<svg viewBox="130 330 2775 465"><use href="#tema27"/></svg>'.repeat(8);
-
 /* palavras que acendem */
 if(!calmo)$('luz').innerHTML=$('luz').textContent.split(' ').map(p=>`<span>${p}</span>`).join(' ');
 const luz=[...$('luz').children],fases=[...$('fases').children];
@@ -47,7 +44,7 @@ const quadro=()=>{pede=0;const H=innerHeight,y=scrollY,passa=e=>{const r=e.getBo
   pe(1,suave(e),1-.86*troco(s,.27,.36)+.86*junta);pe(2,troco(s,.27,.44),troco(s,.27,.34));pe(3,junta,lim(junta*3));
   $('amp').style.setProperty('--ec',(.45+.35*s+.45*troco(s,.68,1)).toFixed(3));$('amp').style.setProperty('--eo',(.25+.75*junta).toFixed(3));
   const k=s<.3?0:s<.62?1:2;fases.forEach((p,i)=>{p.classList.toggle('on',i===k);p.setAttribute('aria-hidden',i!==k)})}
- const q=$('luz').getBoundingClientRect(),n=lim((H*.88-q.top)/(H*.5))*luz.length;luz.forEach((w,i)=>w.style.setProperty('--o',i<n?1:.3));
+ const q=$('luz').getBoundingClientRect(),n=lim((H*.88-q.top)/(H*.5))*luz.length;luz.forEach((w,i)=>w.style.setProperty('--o',i<n?1:.5));
  $('gv').style.setProperty('--gi',passa($('gv')).toFixed(3));$('contribuir').style.setProperty('--ci',(passa($('contribuir'))*2-1).toFixed(3))};
 const agenda=()=>{pede||=requestAnimationFrame(quadro)};
 if(!calmo){addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);quadro();
